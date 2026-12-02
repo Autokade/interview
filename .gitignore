@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+*.log
+sample.txt
+*.md
+run_phases.sh
+update_credentials.sh
