@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_IMAGE = "DOCKERHUB_USER/flask-app"
+        DOCKER_IMAGE = "autokade/flask-app"
         DOCKER_TAG   = "${BUILD_NUMBER}"
     }
 
@@ -34,7 +34,7 @@ pipeline {
             steps {
                 withCredentials([file(credentialsId: 'kubeconfig-file', variable: 'KUBECONFIG')]) {
                     sh '''
-                        sed "s|DOCKERHUB_USER/flask-app:latest|${DOCKER_IMAGE}:${DOCKER_TAG}|g" k8s/deployment.yaml | kubectl apply -f -
+                        sed -E "s|image: .*|image: ${DOCKER_IMAGE}:${DOCKER_TAG}|" k8s/deployment.yaml | kubectl apply -f -
                         kubectl apply -f k8s/service.yaml
                         kubectl rollout status deployment/flask-app
                     '''

@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: flask-app
-          image: DOCKERHUB_USER/flask-app:latest
+          image: autokade/flask-app:latest
           envFrom:
             - secretRef:
                 name: azure-creds
