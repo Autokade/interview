@@ -4,4 +4,4 @@ __pycache__/
 *.log
 sample.txt
 run_phases.sh
-update_credentials.sh
+update_credentials.sh.venv/
