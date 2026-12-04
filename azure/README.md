@@ -21,5 +21,5 @@
    ```
 3. Clean up resources when done:
    ```bash
-   az group delete --name devops-interview-rg --yes --no-wait
+   az group delete --name devops-interview-isc-rg --yes --no-wait
    ```

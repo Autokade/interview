@@ -6,7 +6,7 @@ Deploys the containerized Flask app to a Kubernetes cluster with 2 replicas and 
 ## How It Works
 - **`deployment.yaml`**:
   - Creates a `Deployment` named `flask-app` with `replicas: 2`.
-  - Uses `DOCKERHUB_USER/flask-app:latest` (replaced at apply time by `run_phases.sh` or `Jenkinsfile`).
+  - Uses `autokade/flask-app:latest` (the Jenkins pipeline replaces the tag with the build number).
   - Configures `livenessProbe` and `readinessProbe` against `GET /health` on port `5000`.
 - **`service.yaml`**:
   - Creates a `NodePort` `Service` named `flask-app-service`.
@@ -14,7 +14,15 @@ Deploys the containerized Flask app to a Kubernetes cluster with 2 replicas and 
 
 ## Usage
 ```bash
-sed "s|DOCKERHUB_USER/flask-app:latest|<dockerhub-user>/flask-app:latest|g" k8s/deployment.yaml | kubectl apply -f -
+minikube start --driver=docker
+kubectl apply -f k8s/deployment.yaml
 kubectl apply -f k8s/service.yaml
+kubectl rollout status deployment/flask-app
 kubectl get pods,svc
 ```
+
+## Open in the Browser
+```bash
+minikube service flask-app-service --url
+```
+Open the printed URL and keep the terminal open while using it.

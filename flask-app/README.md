@@ -15,7 +15,14 @@ A lightweight Python Flask web application packaged in a Docker image using `gun
 ## Usage
 ```bash
 cd flask-app
-docker build -t <dockerhub-user>/flask-app:latest .
-docker run -d --name flask-app -p 5000:5000 <dockerhub-user>/flask-app:latest
+docker build -t autokade/flask-app:latest .
+docker run -d --name flask-app -p 5000:5000 autokade/flask-app:latest
 ```
 Then visit `http://localhost:5000` or `http://localhost:5000/health`.
+
+## Push to Docker Hub
+```bash
+docker login
+docker push autokade/flask-app:latest
+```
+Image: https://hub.docker.com/r/autokade/flask-app
